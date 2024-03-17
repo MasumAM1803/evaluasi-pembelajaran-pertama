@@ -1,6 +1,6 @@
 const { getUserInfo, getUserOrders, getUserCartItems } = require('./utils');
 
-function getUserData(userId) {
+async function getUserData(userId) {
   /**
    * @TODO
    * Dapatkan nilai:
@@ -18,7 +18,20 @@ function getUserData(userId) {
    *
    *  Jika ada salah satu Promise yang rejected, kembalikan fungsi ini dengan nilai `null`.
    */
+  try {
+    const user = await getUserInfo(userId);
+    const order = await getUserOrders(userId);
+    const cart = await getUserCartItems(userId);
 
+    const result = {
+      userInfo: user,
+      userOrders: order,
+      userCartItems: cart
+    }
+    return result;
+  } catch (error) {
+    return null
+  }
 }
 
 function main() {
